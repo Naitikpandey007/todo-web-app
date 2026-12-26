@@ -1,0 +1,278 @@
+/* styles.css */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 50% 15%, #161910 0%, #0b0d08 55%, #050604 100%);
+  color: #f4f6ec;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 50px 20px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  position: relative;
+}
+
+/* Deep Space Starfield + Floating Asteroids / Space Rocks Layer */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -40px;
+  background-image:
+    /* Subtle twinkling stars using your palette */
+    radial-gradient(1.5px 1.5px at 8% 15%, #d7e692, transparent),
+    radial-gradient(1px 1px at 18% 42%, rgba(215, 230, 146, 0.7), transparent),
+    radial-gradient(2px 2px at 26% 78%, #cad988, transparent),
+    radial-gradient(1px 1px at 35% 22%, #f4f6ec, transparent),
+    radial-gradient(1.5px 1.5px at 44% 64%, rgba(202, 217, 136, 0.8), transparent),
+    radial-gradient(2px 2px at 56% 12%, #f4f6ec, transparent),
+    radial-gradient(1px 1px at 64% 85%, rgba(183, 198, 117, 0.65), transparent),
+    radial-gradient(1.5px 1.5px at 74% 38%, #b7c675, transparent),
+    radial-gradient(2px 2px at 84% 72%, #d7e692, transparent),
+    radial-gradient(1px 1px at 92% 25%, rgba(255, 255, 255, 0.8), transparent),
+
+    /* Visible Floating Space Rocks / Asteroids */
+    radial-gradient(circle at 12% 30%, #5c6348 0%, #2a2f20 6%, #161910 10%, transparent 11%),
+    radial-gradient(circle at 86% 24%, #6d7556 0%, #363b29 4%, #161910 7%, transparent 8%),
+    radial-gradient(circle at 80% 78%, #5c6348 0%, #2a2f20 7%, #161910 11%, transparent 12%),
+    radial-gradient(circle at 20% 82%, #8e9671 0%, #3d432e 3%, #161910 6%, transparent 7%),
+    radial-gradient(circle at 6% 62%, #3f4531 0%, #161910 5%, transparent 6%),
+    radial-gradient(circle at 92% 52%, #5c6348 0%, #2a2f20 4%, #161910 6.5%, transparent 7.5%),
+
+    /* Soft nebula dust glow */
+    radial-gradient(circle at 18% 72%, rgba(169, 185, 95, 0.14), transparent 36%),
+    radial-gradient(circle at 82% 24%, rgba(152, 168, 81, 0.12), transparent 32%);
+  background-size: 100% 100%;
+  animation: spaceDrift 12s ease-in-out infinite alternate;
+  z-index: -2;
+  pointer-events: none;
+}
+
+/* Fast-Moving Meteors in Your Palette */
+body::after {
+  content: "";
+  position: fixed;
+  top: -10%;
+  left: -10%;
+  width: 240px;
+  height: 3px;
+  background: linear-gradient(90deg, #d7e692 0%, #b7c675 25%, #98a851 50%, transparent 100%);
+  border-radius: 999px;
+  filter: drop-shadow(0 0 10px rgba(183, 198, 117, 0.9));
+  opacity: 0;
+  transform: rotate(32deg);
+  animation: meteorShower 2.6s linear infinite;
+  box-shadow:
+    -4px 0 6px 2px #d7e692,
+    380px 180px 0 0 rgba(215, 230, 146, 0.8),
+    180px 420px 0 0 rgba(183, 198, 117, 0.72),
+    680px -80px 0 0 rgba(202, 217, 136, 0.88),
+    920px 260px 0 0 rgba(152, 168, 81, 0.72);
+  z-index: -1;
+  pointer-events: none;
+}
+
+@keyframes spaceDrift {
+  0% {
+    opacity: 0.85;
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-12px, 10px) scale(1.03);
+  }
+}
+
+@keyframes meteorShower {
+  0% {
+    transform: translate(-180px, -180px) rotate(32deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  65% {
+    opacity: 0.92;
+  }
+  100% {
+    transform: translate(115vw, 115vh) rotate(32deg);
+    opacity: 0;
+  }
+}
+
+/* Glassmorphic Card */
+.container {
+  width: 100%;
+  max-width: 480px;
+  background: rgba(18, 21, 13, 0.7);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  padding: 32px 28px;
+  border-radius: 20px;
+  border: 1px solid rgba(183, 198, 117, 0.28);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.78),
+    0 0 40px rgba(152, 168, 81, 0.12),
+    inset 0 1px 0 rgba(215, 230, 146, 0.12);
+}
+
+/* Gradient Title using your palette */
+h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 24px;
+  letter-spacing: -0.02em;
+  background: linear-gradient(90deg, #d7e692 0%, #b7c675 55%, #98a851 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Input + Button Row */
+.input-container {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+input[type="text"] {
+  flex: 1;
+  padding: 13px 16px;
+  background: rgba(215, 230, 146, 0.05);
+  border: 1px solid rgba(183, 198, 117, 0.2);
+  border-radius: 12px;
+  color: #f4f6ec;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+
+input[type="text"]::placeholder {
+  color: rgba(202, 217, 136, 0.5);
+}
+
+input[type="text"]:focus {
+  background: rgba(215, 230, 146, 0.09);
+  border-color: #a9b95f;
+  box-shadow: 0 0 0 3px rgba(169, 185, 95, 0.25);
+}
+
+/* Add Task Button: Sage-Lime -> switches to Warm Off-White (#f4f6ec) on hover */
+#add-task-btn {
+  padding: 13px 20px;
+  background: #a9b95f;
+  border: none;
+  border-radius: 12px;
+  color: #161910;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 4px 18px rgba(152, 168, 81, 0.38);
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.15s ease, box-shadow 0.25s ease;
+}
+
+#add-task-btn:hover {
+  background: #f4f6ec;
+  color: #161910;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 26px rgba(215, 230, 146, 0.55);
+}
+
+#add-task-btn:active {
+  transform: translateY(0);
+}
+
+/* Task List (Scrollable when many tasks are added) */
+ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 380px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+/* Subtle custom scrollbar */
+ul::-webkit-scrollbar {
+  width: 6px;
+}
+
+ul::-webkit-scrollbar-track {
+  background: rgba(215, 230, 146, 0.04);
+  border-radius: 10px;
+}
+
+ul::-webkit-scrollbar-thumb {
+  background: rgba(169, 185, 95, 0.5);
+  border-radius: 10px;
+}
+
+ul::-webkit-scrollbar-thumb:hover {
+  background: rgba(183, 198, 117, 0.8);
+}
+
+li {
+  background: rgba(215, 230, 146, 0.045);
+  border: 1px solid rgba(183, 198, 117, 0.14);
+  padding: 13px 16px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, transform 0.15s ease;
+}
+
+li:hover {
+  background: rgba(215, 230, 146, 0.085);
+  border-color: rgba(202, 217, 136, 0.42);
+  transform: translateY(-1px);
+}
+
+li span {
+  flex: 1;
+  font-size: 0.95rem;
+  color: #f4f6ec;
+  word-break: break-word;
+  transition: color 0.2s, opacity 0.2s;
+}
+
+/* Completed task: ONLY strikes through the text span */
+li.completed {
+  background: rgba(152, 168, 81, 0.06);
+  border-color: rgba(152, 168, 81, 0.12);
+}
+
+li.completed span {
+  text-decoration: line-through;
+  color: #98a851;
+  opacity: 0.7;
+}
+
+/* Delete Button */
+li button {
+  background: rgba(239, 68, 68, 0.14);
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, transform 0.15s ease;
+}
+
+li button:hover {
+  background-color: #ef4444;
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(239, 68, 68, 0.4);
+  transform: scale(1.04);
+}
